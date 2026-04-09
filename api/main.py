@@ -1,4 +1,6 @@
 
+import logging
+
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -7,6 +9,12 @@ from fastapi import FastAPI
 
 from api.routers.journal_router import router as journal_router
 
+logging.basicConfig(
+    level=logging.INFO,
+    handlers=[logging.StreamHandler()]
+)
+
+logging.info("Starting Journal API...")
 
 # TODO: Setup basic console logging
 # Hint: Use logging.basicConfig() with level=logging.INFO
